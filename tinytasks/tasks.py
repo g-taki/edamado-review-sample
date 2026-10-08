@@ -1,10 +1,11 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 
 @dataclass
 class Task:
     title: str
     done: bool = False
+    tags: list = field(default_factory=list)
 
 
 class TaskList:
@@ -15,8 +16,8 @@ class TaskList:
     def items(self):
         return list(self._tasks)
 
-    def add(self, title):
-        task = Task(title)
+    def add(self, title, tags=()):
+        task = Task(title, tags=list(tags))
         self._tasks.append(task)
         return task
 
