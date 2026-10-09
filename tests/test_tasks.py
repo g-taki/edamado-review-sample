@@ -12,6 +12,11 @@ class TaskListTest(unittest.TestCase):
         self.assertEqual(len(tasks), 2)
         self.assertEqual([t.title for t in tasks.pending()], ["buy tea"])
 
+    def test_with_tag(self):
+        tasks = TaskList()
+        tasks.add("write the report", tags=["work"])
+        tasks.add("buy tea", tags=["home"])
+        self.assertEqual([t.title for t in tasks.with_tag("home")], ["buy tea"])
 
 if __name__ == "__main__":
     unittest.main()

@@ -29,3 +29,6 @@ class TaskList:
 
     def __len__(self):
         return len(self._tasks)
+
+    def with_tag(self, tag):
+        return [t for t in self._tasks if tag in t.tags]
