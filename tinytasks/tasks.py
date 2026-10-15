@@ -21,6 +21,10 @@ class TaskList:
         self._tasks.append(task)
         return task
 
+    def add_task(self, task):
+        self._tasks.append(task)
+        return task
+
     def complete(self, index):
         self._tasks[index].done = True
 

@@ -1,16 +1,16 @@
 import sys
 
-from . import storage
+from . import store
 from .tasks import TaskList
 
 PATH = "tasks.json"
 
 
 def main(argv):
-    tasks = storage.load(PATH)
+    tasks = store.load(PATH)
     if argv[:1] == ["add"]:
         tasks.add(" ".join(argv[1:]))
-        storage.save(tasks, PATH)
+        store.save(tasks, PATH)
     elif argv[:1] == ["list"]:
         for i, t in enumerate(tasks.items):
             print(f"{i}. [{'x' if t.done else ' '}] {t.title}")
