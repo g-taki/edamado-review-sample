@@ -17,6 +17,12 @@ class TaskListTest(unittest.TestCase):
         tasks.add("write the report", tags=["work"])
         tasks.add("buy tea", tags=["home"])
         self.assertEqual([t.title for t in tasks.with_tag("home")], ["buy tea"])
+    def test_by_priority(self):
+        tasks = TaskList()
+        tasks.add("low", priority=1)
+        tasks.add("high", priority=5)
+        tasks.add("also high", priority=5)
+        self.assertEqual([t.title for t in tasks.by_priority()], ["high", "also high", "low"])
 
 if __name__ == "__main__":
     unittest.main()
