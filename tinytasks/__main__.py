@@ -13,7 +13,8 @@ def main(argv):
         store.save(tasks, PATH)
     elif argv[:1] == ["list"]:
         for i, t in enumerate(tasks.items):
-            print(f"{i}. [{'x' if t.done else ' '}] {t.title}")
+            mark = "\033[32mx\033[0m" if t.done else " "
+            print(f"{i}. [{mark}] {t.title}")
     else:
         print("usage: tinytasks add TITLE | list")
         return 2
