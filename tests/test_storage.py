@@ -17,6 +17,10 @@ class StorageTest(unittest.TestCase):
             loaded = storage.load(path)
         self.assertEqual([(t.title, t.done) for t in loaded.items], [("one", True)])
 
+    def test_missing_file_gives_empty_list(self):
+        with tempfile.TemporaryDirectory() as d:
+            loaded = storage.load(os.path.join(d, "none.json"))
+        self.assertEqual(len(loaded), 0)
 
 if __name__ == "__main__":
     unittest.main()

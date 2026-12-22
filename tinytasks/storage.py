@@ -11,7 +11,11 @@ def save(tasks, path):
 
 def load(path):
     tasks = TaskList()
-    with open(path, encoding="utf-8") as f:
+    try:
+        f = open(path, encoding="utf-8")
+    except FileNotFoundError:
+        return tasks
+    with f:
         for raw in json.load(f):
             tasks._tasks.append(Task(**raw))
     return tasks
